@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0C1110" />
+    <meta name="description" content="Turn, scramble, and solve a Rubik's cube in a small interactive 3D puzzle space." />
+    <title>Cube Lab · A 3D Rubik's cube</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="Cube Lab home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span class="brand-name">cube<span>lab</span></span>
+        </a>
+        <div class="topbar-note"><span class="signal-dot" aria-hidden="true"></span> A little room to think</div>
+      </header>
+
+      <main class="workspace" id="home">
+        <section class="play-area" aria-labelledby="page-title">
+          <div class="intro-row">
+            <div class="intro-copy">
+              <p class="eyebrow">A small puzzle space</p>
+              <h1 id="page-title">Find your <span>next turn.</span></h1>
+              <p class="intro-description">Take it one face at a time. Every scramble can be solved.</p>
+            </div>
+            <div class="cube-status" id="cube-status" data-state="solved" role="status" aria-live="polite">
+              <span class="status-indicator" aria-hidden="true"></span>
+              <span id="status-text">Solved</span>
+            </div>
+          </div>
+
+          <section class="cube-stage" aria-label="3D cube playfield">
+            <div class="stage-topline">
+              <div class="stage-label"><span class="stage-cube-icon" aria-hidden="true"></span><span>3 × 3 × 3</span></div>
+              <span class="stage-instruction">Drag to orbit · Scroll to zoom</span>
+            </div>
+            <div id="cube-viewport" class="cube-viewport" aria-hidden="true"></div>
+            <div class="stage-bottomline">
+              <span>Moves <strong id="move-count">0</strong></span>
+              <span class="stage-divider" aria-hidden="true"></span>
+              <span id="last-move-label">Ready when you are</span>
+            </div>
+          </section>
+
+          <section class="move-history" aria-labelledby="history-title">
+            <div class="history-heading">
+              <h2 id="history-title">Recent turns</h2>
+              <span class="history-hint">Your path back to solved</span>
+            </div>
+            <ol class="history-list" id="history-list" aria-live="polite" aria-relevant="additions removals">
+              <li class="history-empty">Your move sequence appears here.</li>
+            </ol>
+          </section>
+        </section>
+
+        <aside class="control-panel" aria-labelledby="controls-title">
+          <div class="control-panel-heading">
+            <p class="eyebrow">Your hands on the cube</p>
+            <h2 id="controls-title">Make a move</h2>
+            <p>Choose a face, then a direction.</p>
+          </div>
+
+          <div class="turn-grid" id="turn-controls" aria-label="Turn a cube face">
+            <button class="turn-button" type="button" data-face="U" data-turns="1" aria-label="Up face, clockwise, keyboard U">
+              <span class="turn-face">U</span><span class="turn-direction">Clockwise</span><kbd>U</kbd>
+            </button>
+            <button class="turn-button" type="button" data-face="U" data-turns="-1" aria-label="Up face, counter-clockwise, keyboard Shift U">
+              <span class="turn-face">U′</span><span class="turn-direction">Counter-clockwise</span><kbd>Shift U</kbd>
+            </button>
+            <button class="turn-button" type="button" data-face="D" data-turns="1" aria-label="Down face, clockwise, keyboard D">
+              <span class="turn-face">D</span><span class="turn-direction">Clockwise</span><kbd>D</kbd>
+            </button>
+            <button class="turn-button" type="button" data-face="D" data-turns="-1" aria-label="Down face, counter-clockwise, keyboard Shift D">
+              <span class="turn-face">D′</span><span class="turn-direction">Counter-clockwise</span><kbd>Shift D</kbd>
+            </button>
+            <button class="turn-button" type="button" data-face="L" data-turns="1" aria-label="Left face, clockwise, keyboard L">
+              <span class="turn-face">L</span><span class="turn-direction">Clockwise</span><kbd>L</kbd>
+            </button>
+            <button class="turn-button" type="button" data-face="L" data-turns="-1" aria-label="Left face, counter-clockwise, keyboard Shift L">
+              <span class="turn-face">L′</span><span class="turn-direction">Counter-clockwise</span><kbd>Shift L</kbd>
+            </button>
+            <button class="turn-button" type="button" data-face="R" data-turns="1" aria-label="Right face, clockwise, keyboard R">
+              <span class="turn-face">R</span><span class="turn-direction">Clockwise</span><kbd>R</kbd>
+            </button>
+            <button class="turn-button" type="button" data-face="R" data-turns="-1" aria-label="Right face, counter-clockwise, keyboard Shift R">
+              <span class="turn-face">R′</span><span class="turn-direction">Counter-clockwise</span><kbd>Shift R</kbd>
+            </button>
+            <button class="turn-button" type="button" data-face="F" data-turns="1" aria-label="Front face, clockwise, keyboard F">
+              <span class="turn-face">F</span><span class="turn-direction">Clockwise</span><kbd>F</kbd>
+            </button>
+            <button class="turn-button" type="button" data-face="F" data-turns="-1" aria-label="Front face, counter-clockwise, keyboard Shift F">
+              <span class="turn-face">F′</span><span class="turn-direction">Counter-clockwise</span><kbd>Shift F</kbd>
+            </button>
+            <button class="turn-button" type="button" data-face="B" data-turns="1" aria-label="Back face, clockwise, keyboard B">
+              <span class="turn-face">B</span><span class="turn-direction">Clockwise</span><kbd>B</kbd>
+            </button>
+            <button class="turn-button" type="button" data-face="B" data-turns="-1" aria-label="Back face, counter-clockwise, keyboard Shift B">
+              <span class="turn-face">B′</span><span class="turn-direction">Counter-clockwise</span><kbd>Shift B</kbd>
+            </button>
+          </div>
+
+          <div class="action-divider"></div>
+          <div class="action-grid" aria-label="Puzzle actions">
+            <button class="action-button action-primary" id="scramble-button" type="button">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h2.1c1.1 0 1.7.5 2.4 1.5l3 4.5c.7 1 1.3 1.5 2.4 1.5H16m0 0-2.5-2.5M16 12.5 13.5 15M4 15h2.1c1.1 0 1.7-.5 2.4-1.5m4.9-7c.7-1 1.3-1.5 2.4-1.5H16m0 0-2.5-2.5M16 5l-2.5 2.5" /></svg>
+              <span>Scramble</span>
+            </button>
+            <button class="action-button action-secondary" id="solve-button" type="button" disabled>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 1.8-4.3L4 7.5M4 4.5v3h3" /></svg>
+              <span>Solve</span>
+            </button>
+            <button class="action-button action-secondary" id="undo-button" type="button" disabled>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 6 4 10l4 4M4.5 10H12a4 4 0 1 1 0 8" /></svg>
+              <span>Undo</span>
+            </button>
+            <button class="action-button action-secondary" id="reset-button" type="button" disabled>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4v4h4M4.8 8A6 6 0 1 1 5 13" /></svg>
+              <span>Reset</span>
+            </button>
+          </div>
+          <p class="keyboard-note"><kbd>U D L R F B</kbd> turn a face <span>·</span> <kbd>Shift</kbd> reverses it</p>
+        </aside>
+      </main>
+
+      <footer class="page-footer">
+        <span>Six faces. One way home.</span>
+        <span class="footer-mark">CUBE LAB <span>·</span> 01</span>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
